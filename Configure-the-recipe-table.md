@@ -15,9 +15,9 @@ end
 ### A complex example (all bundled options)
 There are four types of keys for the recipe table hash, from most specific to most general.  Code blocks indicate that exact string should be used as the key:
 
-1. IP address or CIDR block.  (Ex. `192.168.0.0/16`) - selected if input[:ip] is non-null and matches the IP or CIDR block given.
-2. `ip_default` - selected if input[:ip] is non-null (and doesn't match #1).
-3. `mac_default` - selected if input[:mac] is non-null (and input[:ip] is null).
+1. IP address or CIDR block.  (Ex. `192.168.0.0/16`) - selected if `input[:ip]` is non-null and matches the IP or CIDR block given.
+2. `ip_default` - selected if `input[:ip]` is non-null (and doesn't match #1).
+3. `mac_default` - selected if `input[:mac]` is non-null (and `input[:ip]` is null).
 4. `default` - selected if no other conditions match.
 
 ```ruby

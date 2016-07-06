@@ -13,3 +13,6 @@ Follow these steps to get Whowas up and running in your environment.  If you are
 3. [[Create a recipe]] or several.
 4. [[Configure the recipe table]].
 5. [[Run a search]].
+
+## Demo
+A non-functional demo app provides examples of integrating whowas into an app: [https://github.com/TuftsUniversity/whowas-demo](whowas-demo).

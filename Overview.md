@@ -10,7 +10,7 @@ Whowas is built on the following components, from specific to general:
 * The **recipe table** is a hash of input possibilities to recipes, which allows for automatic recipe selection based on the type of input provided.
 
 # A Very Simple Example
-This is a macro-level example to illustrate how the different components work together.  A number of things have been simplified here, so **don't copy this code into your app**.  For a full example of working code, please check the demo app (coming soon).
+This is a macro-level example to illustrate how the different components work together.  A number of things have been simplified here, so **don't copy this code into your app**.  For a full example of working code, please check the [demo app](https://github.com/TuftsUniversity/whowas-demo).
 
 For this example, our goal is to input an IP address and retrieve a username (the canonical Whowas example).  There are two search methods required: IP to mac address via DhcpLog, and mac address to username via WifiLog.  Both search methods will use the same API.
 

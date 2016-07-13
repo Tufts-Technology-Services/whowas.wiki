@@ -1,4 +1,4 @@
-A search method class contains instructions for running a particular query on a given API, as well as formatting the input and output of that query so that the search method can act as middleware in a recipe (middleware stack).
+A search method class contains instructions for running a particular query on a given adapter, as well as formatting the input and output of that query so that the search method can act as middleware in a recipe (middleware stack).
 
 First, generate a template:
 ```ruby
@@ -12,7 +12,7 @@ module Whowas
     include Whowas::Middleware
     include Whowas::Searchable
       
-    @@api = API_CLASS_HERE
+    @@adapter = ADAPTER_CLASS_HERE
     
     private
     
@@ -42,7 +42,7 @@ module Whowas
 end
 ```
 
-The public interface consists of one method, ``search``, which is provided by ``Whowas::Searchable``.  **The only required configuration is setting the @@api class variable.**  However, a search method is only as useful as its input and output, so **configuring the optional methods is highly recommended**.  Like apis, search methods can be validatable and formattable, and they can also be parsable.
+The public interface consists of one method, ``search``, which is provided by ``Whowas::Searchable``.  **The only required configuration is setting the @@adapter class variable.**  However, a search method is only as useful as its input and output, so **configuring the optional methods is highly recommended**.  Like adapters, search methods can be validatable and formattable, and they can also be parsable.
 
 ## Validatable
 Validatable uses the following configuration methods to ensure input a) exists and b) is correct.
@@ -75,11 +75,11 @@ If any Validatable condition fails, the search will halt and return an error mes
 ## Formattable
 
 ### format_input [optional]
-Performs search method-wide transformations on the input.  API-wide transformations can be done in the api class.  If there is no formatting to be done, this should return input unchanged.  
+Performs search method-wide transformations on the input.  Adapter-wide transformations can be done in the adapter class.  If there is no formatting to be done, this should return input unchanged.  
 
 In the example below transforms the input twice:
 1. The input[:query] pair is created from the input argument and a search method-specific string, and
-2. The input[:offset] pair is added to tell the API what range of time before the timestamp to search.  (This particular API is configured to require an offset or use a default, but the value can vary by search method.)
+2. The input[:offset] pair is added to tell the adapter what range of time before the timestamp to search.  (This particular adapter is configured to require an offset or use a default, but the value can vary by search method.)
 
 ```ruby
 def format_input(input)
@@ -89,13 +89,13 @@ def format_input(input)
 end
 ```
 
-For the most part, Whowas is unconcerned with extra values in the ``input`` hash.  Thus, ``input[:mac]`` is passed to the api class but is not used.
+For the most part, Whowas is unconcerned with extra values in the ``input`` hash.  Thus, ``input[:mac]`` is passed to the adapter class but is not used.
 
 ## Parsable
 Parsable transforms the output of the search.
 
 ### output_formats [optional]
-The api for each search returns its results as a string, which is useful for the final search method in a recipe but not so much for beginning or intermediate steps, which need to provide specific information to the next search.  ``output_formats`` breaks information out of the results string into the input hash.
+The adapter for each search returns its results as a string, which is useful for the final search method in a recipe but not so much for beginning or intermediate steps, which need to provide specific information to the next search.  ``output_formats`` breaks information out of the results string into the input hash.
 
 ``ouput_formats`` is a hash where the key is an input (required or otherwise) for the next search method, and the value is a regular expression matching part of the results hash.
 

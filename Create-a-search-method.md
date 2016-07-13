@@ -5,7 +5,7 @@ First, generate a template:
 rails generate whowas:search_method MySearchMethod
 ```
 
-This will create a file `app/search_methods/my_search_method.rb` that looks like this:
+This will create a file `app/whowas/search_methods/my_search_method.rb` that looks like this:
 ```ruby
 module Whowas
   class MySearchMethod

@@ -1,16 +1,16 @@
-An API class contains methods for connecting to and searching a third party API.  Whowas provides the public interface to all API classes, but there are required and optional private methods you should define.
+An API adapter class contains methods for connecting to and searching a third party API.  Whowas provides the public interface for all adapter classes, but there are required and optional private methods you should define.
 
 First, generate a template:
 ```ruby
-rails generate whowas:api MyApi
+rails generate whowas:adapter MyAdapter
 ```
 
-This will create a file `app/whowas/apis/my_api.rb` that looks like this (but with comments):
+This will create a file `app/whowas/adapters/my_adapter.rb` that looks like this (but with comments):
 
 ```ruby
 module Whowas
-  class MyApi
-    include Whowas::Api
+  class MyAdapter
+    include Whowas::Adapter
   
     def search_api(input)
       ""
@@ -28,7 +28,7 @@ module Whowas
 end
 ```
 
-The entire interface consists of one method, ``search``, which is defined in Whowas::Api
+The entire interface consists of one method, ``search``, which is defined in Whowas::Adapter
 ```ruby
 def search(input)
   validate(input)
@@ -36,16 +36,16 @@ def search(input)
   search_api(input)
 end
 ```
-As you can see, all it does is call the private methods defined on every API in order.  ``validate`` and ``format`` are optional, but ``search_api`` must be defined in each API class.
+As you can see, all it does is call the private methods defined on each adapter in order.  ``validate`` and ``format`` are optional, but ``search_api`` must be defined in each adapter class.
 
 ### validate [optional]
-Validations defined here check the input for **all** search methods using this API; therefore, use for conditions that are universal to this API's queries.  (You can run validations at the search method level as well.)
+Validations defined here check the input for **all** search methods using this adaoter; therefore, use for conditions that are universal to this API's queries.  (You can run validations at the search method level as well.)
 
-Example: MyApi requires a valid timestamp for any query it runs.
+Example: MyAdapter requires a valid timestamp for any query it runs.
 ```ruby
 def validate(input)
   DateTime.parse(input[:timestamp]) && true ||
-  (raise Whowas::Errors::InvalidInput, "Invalid input for MyApi")
+  (raise Whowas::Errors::InvalidInput, "Invalid input for MyAdapter")
 end
 ```
 
@@ -54,7 +54,7 @@ end
 If undefined, ``validate`` always returns true.
 
 ### format [optional]
-``format`` allows you to transform the input to match the API's requirements.  Again, this method is API-wide; you can define transformations specific to a particular search method at that level.  Feel free to define helper methods, such as ``format_timestamp`` below.
+``format`` allows you to transform the input to match the API's requirements.  Again, this method is adapter-wide; you can define transformations specific to a particular search method at that level.  Feel free to define helper methods, such as ``format_timestamp`` below.
 
 Example: The input hash needs to be formatted to match the API specifications.
 ```ruby

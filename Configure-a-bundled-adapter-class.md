@@ -1,4 +1,4 @@
-Whowas aims to make API classes for widely-used third party services available with the gem.
+Whowas aims to make API adapter classes for widely-used third party services available with the gem.
 
 ## Splunk
 
@@ -24,7 +24,7 @@ config.splunk_config = {
 
 ### Search Method
 
-`@@api` should be set to `Whowas::Splunk``.
+`@@adapter` should be set to `Whowas::SplunkAdapter``.
 
 `input` must contain three pairs:
 
@@ -39,7 +39,7 @@ module Whowas
     include Whowas::Searchable
     include Whowas::Middleware
     
-    @@api = Whowas::Splunk
+    @@adapter = Whowas::SplunkAdapter
     
     private
     

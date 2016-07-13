@@ -9,9 +9,12 @@ rails generate whowas:install
 If you only have one recipe, set it as the default recipe:
 ```ruby
 config.recipe_table = {
-  default: Whowas.my_recipe
+  default: "my_recipe"
 end
 ```
+
+The recipes themselves are messages sent to the Whowas module.  Thus, "my_recipe" gets transformed to Whowas.my_recipe, which should define the correct middleware stack.
+
 ### A complex example (all bundled options)
 There are four types of keys for the recipe table hash, from most specific to most general.  Code blocks indicate that exact string should be used as the key:
 
@@ -22,11 +25,11 @@ There are four types of keys for the recipe table hash, from most specific to mo
 
 ```ruby
 config.recipe_table = {
-  "192.168.1.0/24": Whowas.home_wireless,
-  "10.0.0.0/8": Whowas.internal_wired,
-  ip_default: Whowas.other_ips,
-  mac_default: Whowas.search_by_mac,
-  default: Whowas.other_ips
+  "192.168.1.0/24": "home_wireless",
+  "10.0.0.0/8": "internal_wired",
+  ip_default: "other_ips",
+  mac_default: "search_by_mac",
+  default: "other_ips"
 }
 ```
 

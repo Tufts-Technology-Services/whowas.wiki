@@ -5,7 +5,7 @@ First, generate a template:
 rails generate whowas:api MyApi
 ```
 
-This will create a file `app/apis/my_api.rb` that looks like this (but with comments):
+This will create a file `app/whowas/apis/my_api.rb` that looks like this (but with comments):
 
 ```ruby
 module Whowas

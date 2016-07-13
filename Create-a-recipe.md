@@ -2,7 +2,7 @@ The recipe is a middleware stack which specifies the search methods, in order, t
 
 First, generate a template:
 ```ruby
-rails generate whowas:api MyRecipe
+rails generate whowas:recipe MyRecipe
 ```
 
 This will create the following template:

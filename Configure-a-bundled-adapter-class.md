@@ -24,7 +24,7 @@ config.splunk_config = {
 
 ### Search Method
 
-`@@adapter` should be set to `Whowas::SplunkAdapter``.
+`@@adapter` should be set to `Whowas::SplunkAdapter`.
 
 `input` must contain three pairs:
 

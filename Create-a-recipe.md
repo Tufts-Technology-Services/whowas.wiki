@@ -11,7 +11,7 @@ require "middleware"
 
 module Whowas
   def self.my_recipe
-    Middleware::Builder.new do
+    ::Middleware::Builder.new do
       # use MySearchMethod1
       # use MySearchMethod2
       # use MySearchMethod3
